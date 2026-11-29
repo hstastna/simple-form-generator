@@ -57,47 +57,16 @@ export const CodeTab: FC = () => {
     <div id="panel-code" role="tabpanel" aria-labelledby="tab-code">
       <h2 className="text-xl font-semibold">Form Code</h2>
 
-      <div
-        role="tablist"
-        aria-label="Code variants"
-        className="flex w-fit gap-4 mt-2 mb-4 border-b border-gray-200 dark:border-gray-700"
-      >
-        {codeVariants.map((variant, index) => {
-          const isActive = variant === activeVariant;
-
-          return (
-            <button
-              key={variant.id}
-              id={`tab-code-${variant.id}`}
-              type="button"
-              role="tab"
-              aria-controls={`panel-code-${variant.id}`}
-              aria-selected={isActive}
-              tabIndex={isActive ? 0 : -1}
-              onClick={() => setActiveVariant(variant)}
-              onKeyDown={(event) => handleKeyDown(event, index)}
-              className={`pt-2 pb-1 px-1 border-b-2 font-bold leading-5 transition-all motion-reduce:transition-none ${
-                isActive
-                  ? 'border-green-600 text-sm text-green-700 dark:border-green-500 dark:text-green-500'
-                  : 'border-transparent text-xs text-gray-500 hover:text-gray-700 hover:border-gray-700 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:border-gray-300'
-              }`}
-            >
-              {variant.label}
-            </button>
-          );
-        })}
-      </div>
-
       <p
         id={codeHintId}
-        className="text-xs mb-4 text-gray-600 dark:text-gray-400"
+        className="text-sm text-pretty mb-6 text-gray-600 dark:text-gray-400"
       >
         {isHtml ? (
-          'Plain HTML of your form. The browser validates it on submit; event handlers are not included.'
+          'Plain HTML of your form. The browser validates it on submit. Event handlers not included.'
         ) : (
           <>
-            React + TypeScript component of your form.{' '}
-            <code className="px-1.5 py-0.5 bg-gray-200 border border-gray-300 text-gray-700 rounded dark:bg-neutral-800 dark:border-neutral-600 dark:text-neutral-300">
+            React + TypeScript component.{' '}
+            <code className="px-1.5 py-0.5 whitespace-nowrap bg-gray-200 border border-gray-300 text-gray-700 rounded dark:bg-neutral-800 dark:border-neutral-600 dark:text-neutral-300">
               react-hook-form
             </code>{' '}
             package
@@ -108,20 +77,49 @@ export const CodeTab: FC = () => {
         )}
       </p>
 
-      <div
-        id={`panel-code-${activeVariant.id}`}
-        role="tabpanel"
-        aria-labelledby={`tab-code-${activeVariant.id}`}
-        className="border border-gray-500 rounded-md dark:border-gray-400"
-      >
-        <div className="flex items-center justify-between px-4 py-2 border-b border-gray-500 bg-gray-100 rounded-t-md dark:border-gray-400 dark:bg-neutral-900">
-          <span className="font-mono text-sm text-gray-700 dark:text-neutral-300">
+      <div className="overflow-hidden border border-gray-500 rounded-md dark:border-gray-400">
+        <div className="flex items-center gap-2 px-2 bg-gray-600 dark:bg-neutral-800">
+          <div
+            role="tablist"
+            aria-label="Code variants"
+            className="flex grow gap-2 self-end overflow-x-auto pt-2"
+          >
+            {codeVariants.map((variant, index) => {
+              const isActive = variant === activeVariant;
+
+              return (
+                <button
+                  key={variant.id}
+                  id={`tab-code-${variant.id}`}
+                  type="button"
+                  role="tab"
+                  aria-controls={`panel-code-${variant.id}`}
+                  aria-selected={isActive}
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={() => setActiveVariant(variant)}
+                  onKeyDown={(event) => handleKeyDown(event, index)}
+                  className={`shrink-0 rounded-t-md px-4 py-2 leading-5 font-medium max-sm:px-3 bg-no-repeat bg-top bg-size-[100%_4px] transition-all motion-reduce:transition-none ${
+                    isActive
+                      ? 'text-base bg-white text-green-700 bg-linear-to-r from-green-700 to-lime-500 dark:bg-neutral-950 dark:text-green-400'
+                      : 'text-sm bg-gray-500 text-white hover:bg-gray-400 hover:text-gray-950 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-600 dark:hover:text-white'
+                  }`}
+                >
+                  {variant.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="ml-auto font-mono text-sm text-gray-300 max-sm:hidden dark:text-neutral-300">
             {isHtml ? 'GeneratedForm.html' : 'GeneratedForm.tsx'}
           </span>
           <CopyButton text={code} />
         </div>
 
         <CodeMirror
+          id={`panel-code-${activeVariant.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-code-${activeVariant.id}`}
           value={code}
           readOnly
           extensions={[
@@ -133,7 +131,7 @@ export const CodeTab: FC = () => {
               'aria-describedby': codeHintId,
             }),
           ]}
-          className="max-h-128 overflow-auto rounded-b-md text-sm focus-within:[outline-style:auto] focus-within:-outline-offset-2 [&_.cm-editor.cm-focused]:outline-none!"
+          className="max-h-128 overflow-auto rounded-b-md text-sm focus-within:[outline-style:auto] focus-within:-outline-offset-2 [&_.cm-editor.cm-focused]:outline-none! [&_.cm-content]:py-3! [&_.cm-gutters]:border-none! [&_.cm-gutters]:bg-white! dark:[&_.cm-editor]:bg-neutral-950! dark:[&_.cm-gutters]:bg-neutral-950!"
           theme={isDarkMode ? 'dark' : 'light'}
           onKeyDown={(event) => {
             if (event.key === 'Escape') {

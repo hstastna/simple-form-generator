@@ -50,10 +50,16 @@ export const CopyButton: FC<CopyButtonProps> = ({ text }) => {
         type="button"
         aria-label="Copy"
         onClick={copyText}
-        className="flex items-center gap-1.5 px-2 py-1 text-sm rounded border border-gray-500 bg-gray-200 text-gray-700 hover:border-gray-700 hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-neutral-500 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:bg-neutral-700 dark:focus-visible:outline-blue-400"
+        className={`flex items-center gap-1.5 h-7 px-2 text-sm font-medium rounded-md border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400 ${
+          status === 'copied'
+            ? 'border-transparent bg-origin-border bg-linear-to-r from-green-700 to-lime-500 text-gray-950 dark:text-neutral-950'
+            : 'border-gray-200 bg-gray-200 text-gray-900 hover:border-white hover:bg-white hover:text-gray-950 dark:border-neutral-700 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:bg-neutral-600 dark:hover:text-white'
+        }`}
       >
         <StatusIcon aria-hidden="true" />
-        {statusMessages[status] || 'Copy'}
+        <span className="max-sm:hidden">
+          {statusMessages[status] || 'Copy'}
+        </span>
       </button>
       <span role="status" className="sr-only">
         {statusMessages[status]}

@@ -15,7 +15,7 @@ export const codeVariants: readonly CodeVariant[] = [
     id: 'tailwind',
     label: 'Tailwind CSS',
     theme: tailwindFormTheme,
-    requirement: 'Tailwind CSS v4.1 or later',
+    requirement: 'Tailwind CSS from v4.1',
   },
   { id: 'html', label: 'HTML' },
 ];
