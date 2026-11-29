@@ -1,9 +1,5 @@
 @import 'tailwindcss';
 
-@theme {
-  --breakpoint-sm: 400px;
-}
-
 @layer base {
   button:not(:disabled),
   [role='button']:not(:disabled) {
@@ -12,7 +8,7 @@
 }
 
 :root {
-  --background: #ffffff;
+  --background: #f9f9f9;
   --foreground: #171717;
   --font-sans: Arial, Helvetica, sans-serif;
 }

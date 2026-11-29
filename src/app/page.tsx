@@ -7,8 +7,15 @@ import { tabs } from '@/constants';
 import { FormProvider } from '@/context/FormContext';
 import { getNextTabIndex } from '@/utils';
 import { FC, KeyboardEvent, useState } from 'react';
+import { LuBraces, LuCodeXml, LuEye } from 'react-icons/lu';
 
 type Tabs = (typeof tabs)[number];
+
+const tabIcons = {
+  config: <LuBraces aria-hidden="true" />,
+  result: <LuEye aria-hidden="true" />,
+  code: <LuCodeXml aria-hidden="true" />,
+};
 
 const Home: FC = () => {
   const [activeTab, setActiveTab] = useState<Tabs>('config');
@@ -34,9 +41,9 @@ const Home: FC = () => {
   return (
     <main>
       <FormProvider>
-        <div className="mb-6 border-b border-gray-200 dark:border-gray-700">
+        <div className="mb-6 w-fit border-b border-neutral-300 dark:border-neutral-700">
           <nav
-            className="flex space-x-8"
+            className="flex gap-8 max-sm:gap-5"
             role="tablist"
             aria-label="Form Generator Tabs"
             aria-orientation="horizontal"
@@ -52,12 +59,13 @@ const Home: FC = () => {
                 tabIndex={activeTab === tab ? 0 : -1}
                 onClick={() => setActiveTab(tab)}
                 onKeyDown={(event) => handleKeyDown(event, tab)}
-                className={`pt-4 pb-2 px-1 border-b-4 capitalize leading-7 transition-all motion-reduce:transition-none ${
+                className={`-mb-px flex items-center gap-2 pb-3.5 leading-7 capitalize bg-no-repeat bg-bottom bg-size-[100%_4px] transition-all motion-reduce:transition-none ${
                   activeTab === tab
-                    ? 'border-green-500 font-semibold text-xl text-green-700 dark:text-green-500'
-                    : 'border-transparent font-medium text-base text-gray-500 hover:text-gray-700 hover:border-gray-700 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:border-gray-300'
+                    ? 'font-semibold text-xl text-green-700 bg-linear-to-r from-green-700 to-lime-500 dark:text-green-400'
+                    : 'font-medium text-lg text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
                 }`}
               >
+                {tabIcons[tab]}
                 {tab}
               </button>
             ))}

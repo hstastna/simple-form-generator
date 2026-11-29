@@ -46,6 +46,5 @@
 - Run `npm run prettier` before committing.
 - Commit messages follow Conventional Commits: `feat:`, `fix:`, `chore:`, `refactor:`.
 - Tailwind CSS v4 dropped `cursor: pointer` on buttons; a base-layer rule in `src/app/globals.css` restores it.
-- `src/app/globals.css` sets the `sm` breakpoint to 400px (Tailwind's default is 640px). If you change it, update the `sizes` of the `Image` in `src/app/layout.tsx`.
 - Never use deprecated Tailwind class names, such as `bg-gradient-to-*` (now `bg-linear-to-*`). Tailwind CSS v4 still accepts them, and only the Tailwind VS Code extension reports them.
 - Dark mode follows `prefers-color-scheme` via `dark:` variants. Use `neutral-*`, not the blue-tinted `gray-*`, for filled dark surfaces.
