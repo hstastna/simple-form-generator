@@ -24,7 +24,7 @@ describe('Home', () => {
     });
   });
 
-  it('renders the initial active tab', async () => {
+  it('renders the config tab as the initial active tab', async () => {
     await waitFor(() => {
       const activeTab = screen.getByRole('tab', { selected: true });
 
@@ -51,7 +51,7 @@ describe('Home', () => {
     });
   });
 
-  it('renders the correct tab content', async () => {
+  it('renders the panel of each clicked tab', async () => {
     const configTab = screen.getByText('config');
     const resultTab = screen.getByText('result');
     const codeTab = screen.getByText('code');

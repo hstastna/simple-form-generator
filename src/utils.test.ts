@@ -147,7 +147,7 @@ describe('getValidationRules', () => {
     ).toEqual(lengthRules);
   });
 
-  it('applies text rules to the other text input types, as HTML does', () => {
+  it('applies minLength to the other text input types, as HTML does', () => {
     for (const type of ['password', 'search', 'tel', 'email', 'url']) {
       expect(getValidationRules({ type, minLength: 2 }).minLength).toEqual({
         value: 2,
@@ -213,7 +213,7 @@ describe('getValidationRules', () => {
     );
   });
 
-  it('names the type in the bound messages of time fields', () => {
+  it('names the type in the bound messages of time and datetime-local fields', () => {
     expect(getValidationRules({ type: 'time', min: '09:00' }).min).toEqual({
       value: '09:00',
       message: 'Minimum time is 09:00',
@@ -235,7 +235,7 @@ describe('getValidationRules', () => {
 });
 
 describe('getNextTabIndex', () => {
-  it('moves to the neighbouring tab with the arrow keys', () => {
+  it('moves to the neighboring tab with the arrow keys', () => {
     expect(getNextTabIndex('ArrowRight', 0, 3)).toBe(1);
     expect(getNextTabIndex('ArrowLeft', 2, 3)).toBe(1);
   });

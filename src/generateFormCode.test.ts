@@ -198,7 +198,7 @@ export const GeneratedForm = () => {
     expect(getDiagnostics(generate(kitchenSinkConfig))).toEqual([]);
   });
 
-  it('mirrors the radio group of the Result tab', () => {
+  it('renders a radio group as a fieldset of options registered under the group id', () => {
     const code = generate(kitchenSinkConfig);
 
     expect(code).toContain('<fieldset\n          role="radiogroup"');
@@ -293,7 +293,7 @@ describe('handlers', () => {
     expect(code).toContain('const { handleSubmit, reset } = useForm');
   });
 
-  it('handles a reset input like a reset button', () => {
+  it('gives a reset input the reset handler and resets react-hook-form in a custom one', () => {
     const code = generate({
       items: [
         { id: 'undo', type: 'reset' },
@@ -310,7 +310,7 @@ describe('handlers', () => {
     );
   });
 
-  it('imports SyntheticEvent only for the reset handler', () => {
+  it('emits the clear handler as reset() without importing SyntheticEvent', () => {
     const code = generate({
       items: [],
       buttons: [{ text: 'Clear', onClick: 'clear' }],
@@ -323,7 +323,7 @@ describe('handlers', () => {
     expect(code).not.toContain('SyntheticEvent');
   });
 
-  it('emits one stub per custom handler name, in order of use', () => {
+  it('emits one stub per custom handler name, onChange and onBlur ones first', () => {
     const code = generate(kitchenSinkConfig);
 
     expect(code.match(/ {4}default: \(\) => \{/g)).toHaveLength(1);
@@ -333,7 +333,7 @@ describe('handlers', () => {
     );
   });
 
-  it('passes field onChange and onBlur to register, not to the input', () => {
+  it('passes field onChange and onBlur to register, keeps onChange off and onFocus on the input', () => {
     const code = generate(kitchenSinkConfig);
 
     expect(code).toContain('onChange: handlers.trackChange,');
@@ -367,7 +367,7 @@ describe('escaping', () => {
     expect(code).toContain('placeholder={"say \\"hi\\""}');
   });
 
-  it('keeps plain text as JSX text and escapes the rest', () => {
+  it('keeps plain text as JSX text and wraps text with "&" in an expression', () => {
     expect(code).toContain('<h2 id="form-title">Plain title</h2>');
     expect(code).toContain('<label htmlFor="b">{"Tom & Jerry"}</label>');
   });
@@ -672,7 +672,7 @@ export const GeneratedForm = () => {
     ).toEqual([]);
   });
 
-  it('gives button inputs the button classes, but not an image input', () => {
+  it('gives a submit input the submit button class, but not an image input', () => {
     const code = generate(
       {
         items: [

@@ -3,7 +3,7 @@ import { formConfigSchema } from '@/schemas/formConfigSchema';
 
 const button = { text: 'Save', type: 'submit' };
 
-describe('unique field ids', () => {
+describe('field and option ids', () => {
   it('accepts a config where every id is used once', () => {
     const result = formConfigSchema.safeParse({
       items: [

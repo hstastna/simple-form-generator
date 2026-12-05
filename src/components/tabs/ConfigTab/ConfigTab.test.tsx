@@ -151,10 +151,10 @@ describe('ConfigTab saved configuration', () => {
   });
 });
 
-describe('ConfigTab colour scheme', () => {
+describe('ConfigTab color scheme', () => {
   afterEach(() => setPrefersDarkMode(false));
 
-  it('follows the dark mode media query', () => {
+  it('uses the dark editor theme when the dark mode media query matches', () => {
     setPrefersDarkMode(true);
     renderConfigTab();
 

@@ -56,7 +56,7 @@ describe('CodeTab', () => {
     expect(document.activeElement).not.toBe(editor);
   });
 
-  it('follows the dark mode media query', () => {
+  it('uses the dark editor theme when the dark mode media query matches', () => {
     setPrefersDarkMode(true);
     renderCodeTab();
 
@@ -94,7 +94,7 @@ describe('CodeTab', () => {
     );
   });
 
-  it('moves the focus between the code tabs with the arrow keys', () => {
+  it('moves the focus to the next code tab with ArrowRight and wraps at the end', () => {
     renderCodeTab();
     const unstyled = screen.getByRole('tab', { name: 'Unstyled' });
     const tailwind = screen.getByRole('tab', { name: 'Tailwind CSS' });

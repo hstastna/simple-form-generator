@@ -36,7 +36,7 @@ describe('generateFormHtml', () => {
 `);
   });
 
-  it('renders the other input types like a text input', () => {
+  it('renders an email input like a text input', () => {
     expect(
       generate({
         items: [{ id: 'mail', type: 'email', label: 'Mail' }],
@@ -316,7 +316,7 @@ describe('generateFormHtml', () => {
     ).toEqual([false, true, true, true, false]);
   });
 
-  it('round-trips through the browser HTML parser', () => {
+  it('keeps labels, textarea text, validation and FormData keys through the browser HTML parser', () => {
     const intro = '\nstarts on the second line';
     const notes = 'a </textarea> & "b"';
 

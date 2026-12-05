@@ -53,7 +53,7 @@ describe('RadioField group', () => {
     expect([basic.checked, pro.checked]).toEqual([false, false]);
   });
 
-  it('marks every option required but leaves the required text to the group', () => {
+  it('marks the "basic" option required and leaves "(required)" out of its label', () => {
     render(<Group required />);
 
     expect(screen.getByLabelText<HTMLInputElement>('basic').required).toBe(
@@ -66,7 +66,7 @@ describe('RadioField group', () => {
 });
 
 describe('RadioField on its own', () => {
-  it('keeps the configured value and marks itself required', () => {
+  it('keeps the configured id and value, adds the required mark and attribute', () => {
     render(<Single required />);
 
     const consent = screen.getByLabelText<HTMLInputElement>(/^Consent/);

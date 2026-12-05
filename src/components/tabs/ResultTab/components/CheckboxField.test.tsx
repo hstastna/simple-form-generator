@@ -37,7 +37,7 @@ describe('CheckboxField', () => {
     );
   });
 
-  it('marks a required checkbox with the required attribute', () => {
+  it('marks a required checkbox with the required mark and attribute', () => {
     render(<Harness label="Accept terms" required />);
 
     const checkbox = screen.getByRole<HTMLInputElement>('checkbox');

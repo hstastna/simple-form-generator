@@ -52,7 +52,7 @@ describe('TextNumDateField', () => {
     expect(screen.getByLabelText<HTMLInputElement>('Nick').type).toBe('date');
   });
 
-  it('greys out the date format of an empty date input like a placeholder', () => {
+  it('grays out the date format of an empty date input like a placeholder', () => {
     render(<Harness label="Nick" type="date" />);
 
     const nick = screen.getByLabelText('Nick');
@@ -75,7 +75,7 @@ describe('TextNumDateField', () => {
     expect(nick.className).toBe(tailwindFormTheme.dateInput);
   });
 
-  it('keeps the text colour of a date preset in the JSON config', () => {
+  it('keeps the text color of a date preset in the JSON config', () => {
     render(<Harness label="Nick" type="date" defaultValue="2026-11-06" />);
 
     expect(screen.getByLabelText('Nick').className).toBe(
@@ -83,7 +83,7 @@ describe('TextNumDateField', () => {
     );
   });
 
-  it('keeps the text colour of a date pinned in the JSON config', () => {
+  it('keeps the text color of a date pinned in the JSON config after the user empties it', () => {
     render(<Harness label="Nick" type="date" value="2026-11-06" />);
 
     const nick = screen.getByLabelText('Nick');
@@ -148,7 +148,7 @@ describe('TextNumDateField', () => {
     expect(screen.queryByRole('group')).toBeNull();
   });
 
-  it('marks a required input with the required attribute', () => {
+  it('marks a required input with the required mark and attribute', () => {
     render(<Harness label="Nick" required />);
 
     expect(screen.getByRole<HTMLInputElement>('textbox').required).toBe(true);

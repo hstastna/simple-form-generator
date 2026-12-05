@@ -37,7 +37,7 @@ describe('accessible name', () => {
     ).toEqual(['alt']);
   });
 
-  it('points at the attribute to add', () => {
+  it('points at the label attribute to add on a text field', () => {
     const result = formFieldSchema.safeParse({ type: 'text' });
 
     expect(result.success).toBe(false);
@@ -122,7 +122,7 @@ describe('React-only prop names', () => {
 });
 
 describe('file', () => {
-  it('rejects a preset value, which React cannot set on a file input', () => {
+  it('rejects defaultValue, which React cannot set on a file input', () => {
     const file = { type: 'file', label: 'CV' };
 
     expect(formFieldSchema.safeParse(file).success).toBe(true);
@@ -150,7 +150,7 @@ describe('select', () => {
     ).toBe(true);
   });
 
-  it('takes a list of values only on a multiple select, as React does', () => {
+  it('takes a list of values on a multiple select and one value on other selects, as React does', () => {
     expect(
       formFieldSchema.safeParse({
         ...select,

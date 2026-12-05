@@ -287,8 +287,8 @@ describe('ResultTab handler names', () => {
   });
 });
 
-describe('ResultTab date colour', () => {
-  it('restores the text colour of a preset date after clear', async () => {
+describe('ResultTab date color', () => {
+  it('restores the text color of a preset date after clear', async () => {
     render(
       <FormProvider>
         <ConfigLoader json={presetDateConfig} />
@@ -382,7 +382,7 @@ describe('ResultTab config attributes', () => {
 });
 
 describe('ResultTab radio options', () => {
-  it("applies each option's own attributes and requires the group", async () => {
+  it("applies each option's own attributes and adds the required mark to the legend", async () => {
     render(
       <FormProvider>
         <ConfigLoader json={optionsConfig} />
@@ -434,7 +434,7 @@ describe('ResultTab fallback id', () => {
   });
 });
 
-describe('ResultTab preset values', () => {
+describe('ResultTab radio submit', () => {
   it('submits the radio option the user picked', async () => {
     render(
       <FormProvider>
@@ -650,7 +650,7 @@ describe('ResultTab field semantics', () => {
     );
   });
 
-  it('names a radio group from aria-label and renders no legend', async () => {
+  it('names a radio group from aria-label, keeps it off the "basic" option and renders no legend', async () => {
     render(
       <FormProvider>
         <ConfigLoader json={ariaLabelConfig} />
