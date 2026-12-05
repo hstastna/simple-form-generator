@@ -37,14 +37,16 @@ const subscribeToSavedConfig = (listener: () => void) => {
   };
 };
 
-// localStorage throws when the browser blocks site data
-const readSavedConfig = () => {
+export const canAccessStorage = () => {
   try {
-    return localStorage.getItem(CONFIG_STORAGE_KEY);
+    return Boolean(localStorage);
   } catch {
-    return null;
+    return false;
   }
 };
+
+const readSavedConfig = () =>
+  canAccessStorage() ? localStorage.getItem(CONFIG_STORAGE_KEY) : null;
 
 const parseJsonConfig = (jsonConfig: string) => {
   try {

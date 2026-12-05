@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { describe, it, expect, afterEach } from '@jest/globals';
+import { describe, it, expect, afterEach, jest } from '@jest/globals';
 import { CONFIG_STORAGE_KEY } from '@/constants';
 import { FormProvider } from '@/context/FormContext';
 import { ConfigTab } from './ConfigTab';
@@ -87,7 +87,10 @@ describe('ConfigTab invalid configuration', () => {
 describe('ConfigTab saved configuration', () => {
   const invalidConfig = '{ "items": [';
 
-  afterEach(() => localStorage.clear());
+  afterEach(() => {
+    jest.restoreAllMocks();
+    localStorage.clear();
+  });
 
   const typeConfig = async (editor: HTMLElement, text: string) => {
     fireEvent.input(editor, { target: { textContent: text } });
@@ -134,6 +137,17 @@ describe('ConfigTab saved configuration', () => {
     expect(editor.textContent).toBe(invalidConfig);
     expect(queryRemoveButton()).toBeNull();
     expect(document.activeElement).toBe(querySaveButton());
+  });
+
+  it('hides the "Save to browser" button when the browser blocks site data', async () => {
+    jest.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('Access is denied', 'SecurityError');
+    });
+    const editor = renderConfigTab();
+
+    await typeConfig(editor, invalidConfig);
+
+    expect(querySaveButton()).toBeNull();
   });
 });
 
