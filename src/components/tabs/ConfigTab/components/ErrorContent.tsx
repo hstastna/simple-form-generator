@@ -49,8 +49,8 @@ export const ErrorContent: FC<ErrorContentProps> = ({ error }) => {
       </h3>
 
       <ul className="mt-2 space-y-2 list-disc pl-5">
-        {issues.map((issue, index) => (
-          <li key={index}>
+        {issues.map((issue) => (
+          <li key={`${issue.path.join('.')} ${issue.message}`}>
             <span className="font-medium">{issueLocation(issue)}: </span>
             <span>{issueMessage(issue)}</span>
           </li>
