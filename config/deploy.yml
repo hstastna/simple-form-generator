@@ -1,0 +1,20 @@
+service: form-generator
+
+image: hstastna/simple-form-generator
+
+servers:
+  - 206.189.48.155
+
+proxy:
+  app_port: 3000
+  healthcheck:
+    path: /
+
+registry:
+  server: ghcr.io
+  username: hstastna
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch: amd64
