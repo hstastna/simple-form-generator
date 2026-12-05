@@ -59,7 +59,7 @@ export const CodeTab: FC = () => {
 
       <p
         id={codeHintId}
-        className="text-sm text-pretty mb-6 text-gray-600 dark:text-gray-400"
+        className="text-sm text-pretty mb-4 text-gray-600 dark:text-gray-400"
       >
         {isHtml ? (
           'Plain HTML of your form. The browser validates it on submit. Event handlers not included.'

@@ -25,7 +25,7 @@ export const StorageButtons: FC = () => {
   };
 
   return (
-    <div className="flex flex-wrap justify-end gap-2">
+    <div className="ml-auto self-end flex flex-wrap justify-end gap-2 empty:hidden">
       {jsonConfig !== (savedConfig ?? DEFAULT_FORM_CONFIG) &&
         canAccessStorage() && (
           <button

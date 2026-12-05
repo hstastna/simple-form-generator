@@ -17,15 +17,16 @@ export const ConfigTab: FC = () => {
 
   return (
     <div id="panel-config" role="tabpanel" aria-labelledby="tab-config">
-      <h2 className="text-xl font-semibold">Form Configuration</h2>
-
-      <div className="mb-4 flex items-baseline justify-between gap-4">
-        <p
-          id={editorInstructionsId}
-          className="text-sm mb-2 text-gray-600 dark:text-gray-400"
-        >
-          Enter your form configuration in JSON format below:
-        </p>
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-semibold">Form Configuration</h2>
+          <p
+            id={editorInstructionsId}
+            className="text-sm text-gray-600 dark:text-gray-400"
+          >
+            Enter your form configuration in JSON format below:
+          </p>
+        </div>
         <StorageButtons />
       </div>
 
