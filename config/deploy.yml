@@ -10,6 +10,8 @@ deploy_timeout: 120
 retain_containers: 1
 
 proxy:
+  host: form.hstastna.com
+  ssl: true
   app_port: 3000
   healthcheck:
     path: /
