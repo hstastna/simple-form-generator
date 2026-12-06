@@ -3,6 +3,7 @@
 ## Commands
 
 - `npm run dev` starts the dev server.
+- `output: 'standalone'` keeps the Docker image small: `.next/standalone` holds only the files the app needs to run. `npm start` runs its `server.js`, the same server the Docker image runs. `server.js` does not serve `public` or `.next/static`, so `npm run build` copies them into `.next/standalone`.
 - Verify changes with `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`.
 - Next 16 removed `next lint`; `npm run lint` runs the ESLint CLI with `eslint.config.mjs`.
 
