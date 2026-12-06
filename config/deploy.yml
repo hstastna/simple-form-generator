@@ -5,6 +5,10 @@ image: hstastna/simple-form-generator
 servers:
   - 206.189.48.155
 
+deploy_timeout: 120
+
+retain_containers: 1
+
 proxy:
   app_port: 3000
   healthcheck:
