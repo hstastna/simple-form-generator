@@ -38,9 +38,10 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => {
               md:before:rotate-3
             "
           >
-            <div className="lg:flex lg:flex-wrap lg:items-center lg:gap-x-3">
+            <div className="md:flex md:flex-col lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-3">
               <h1
                 className="
+                  mr-3 inline md:mr-0
                   text-4xl font-bold text-transparent
                   bg-linear-to-r bg-clip-text
                   from-green-700 via-green-400 to-lime-600
@@ -49,16 +50,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => {
               >
                 Simple Form Generator
               </h1>
-              <p
-                className="
-                  lg:order-1 lg:basis-full
-                  text-lg text-pretty text-gray-600 dark:text-gray-400
-                "
-              >
-                Build forms from JSON configuration for your React project!
-              </p>
-
-              <div className="mt-6 flex items-center gap-3 lg:mt-0">
+              <div className="inline-flex items-center gap-3 md:order-1 md:mt-6 lg:order-none lg:mt-0">
                 <a
                   href="https://github.com/hstastna/simple-form-generator"
                   target="_blank"
@@ -90,6 +82,15 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => {
                   <FaLinkedin aria-hidden="true" className="h-6 w-6" />
                 </a>
               </div>
+
+              <p
+                className="
+                  lg:order-1 lg:basis-full
+                  text-lg text-pretty text-gray-600 dark:text-gray-400
+                "
+              >
+                Build forms from JSON configuration for your React project!
+              </p>
             </div>
 
             <Image

@@ -106,7 +106,7 @@ export const CodeTab: FC = () => {
                   onClick={() => setActiveVariant(variant)}
                   onKeyDown={(event) => handleKeyDown(event, index)}
                   className={`
-                    shrink-0 px-4 py-2 max-sm:px-3
+                    shrink-0 px-4 py-2
                     first:rounded-tl-md last:rounded-tr-md
                     leading-5 font-medium
                     bg-size-[100%_4px] bg-top bg-no-repeat

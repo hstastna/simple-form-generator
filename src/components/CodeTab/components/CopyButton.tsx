@@ -49,9 +49,11 @@ export const CopyButton: FC<CopyButtonProps> = ({ text }) => {
       <button
         type="button"
         aria-label="Copy"
+        title="Copy the code to the clipboard"
         onClick={copyText}
         className={`
-          flex h-8 items-center gap-1.5 px-3
+          flex items-center justify-center gap-1.5 px-3 py-0.75 max-sm:py-1.5
+          sm:min-w-24
           rounded-md border
           text-sm font-medium
           focus-visible:outline-2 focus-visible:outline-offset-2
