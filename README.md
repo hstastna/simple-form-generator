@@ -6,7 +6,7 @@
 
 Simple Form Generator is an app for you to generate forms for your apps, based on a specified JSON configuration. You write the JSON config, try out your form right away, and copy its code straight into your own project.
 
-**🚀 Live app: [form.hstastna.com](https://form.hstastna.com/)**, self-hosted with [Kamal](https://kamal-deploy.org/).
+**🚀 Live app: [form.hstastna.com](https://form.hstastna.com/)**, self-deployed with [Kamal](https://kamal-deploy.org/).
 
 The application consists of three tabs:
 
@@ -17,6 +17,8 @@ The application consists of three tabs:
 The generator uses Tailwind CSS and is quite well adapted also for your mobile phone screen.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+This project uses [`next/font`](https://nextjs.org/docs/app/getting-started/fonts) to automatically optimize and load [Inter](https://fonts.google.com/specimen/Inter), a Google font.
 
 ## Tabs
 
@@ -108,7 +110,7 @@ Any other handler passes validation but has no implementation in the _Result_ ta
 
 The _Unstyled_ and _Tailwind CSS_ subtabs of the _Code_ tab generate a `handlers` object with a stub for every handler name in your config, ready for your own code. `reset` and `clear` are already implemented. Field `onChange` and `onBlur` handlers are passed in the `register` options of React Hook Form.
 
-## Getting Started
+## Getting started
 
 ```bash
 npm install
@@ -121,8 +123,6 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/getting-started/fonts) to automatically optimize and load [Inter](https://fonts.google.com/specimen/Inter), a Google font.
 
 ## Unit tests
 
@@ -146,6 +146,4 @@ Lots of improvements can still be done, for example:
 - enhance the UI/UX with more themes and customization options
 - provide a library of pre-built form templates
 
-I appreciate your interest and support as I continue to enhance and expand this project. Enjoy using the Simple Form Generator!
-
-🦊 💪
+I appreciate your interest and support as I continue to enhance and expand this project. Enjoy using the Simple Form Generator! 🦊💖
