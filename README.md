@@ -1,7 +1,7 @@
 ## Simple Form Generator
 
 <p align="center">
-  <img src="./public/fox-image.png" alt="Simple Form Generator">
+  <img src="./public/fox-image.png" alt="Simple Form Generator" width="400">
 </p>
 
 Simple Form Generator is an app for you to generate forms for your apps, based on a specified JSON configuration.
@@ -9,9 +9,16 @@ Simple Form Generator is an app for you to generate forms for your apps, based o
 **🚀 Live app: [form.hstastna.com](https://form.hstastna.com/)**, self-hosted with [Kamal](https://kamal-deploy.org/).
 
 The application consists of three tabs:
-_Config_ – to add the form configuration in JSON format
-_Result_ – to display the form
-_Code_ – to copy the form as a React + TypeScript component or as plain HTML
+
+- _Config_ – to add the form configuration in JSON format
+- _Result_ – to display the form
+- _Code_ – to copy the form as a React + TypeScript component or as plain HTML
+
+The generator uses Tailwind CSS and is quite well adapted also for your mobile phone screen.
+
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Tabs
 
 The _Config_ tab validates the configuration on every change in its editor, `CodeMirror` from the [@uiw/react-codemirror](https://uiwjs.github.io/react-codemirror/) package. It checks both the JSON syntax and the configuration values, and displays any errors below the editor.
 
@@ -30,10 +37,6 @@ The _Code_ tab has three subtabs:
 - _Unstyled_ - shows the component without the classes of the _Result_ tab.
 - _Tailwind CSS_ - displays the component with the same Tailwind CSS classes as the _Result_ tab. This code requires Tailwind CSS v4.1 or later in your project.
 - _HTML_ - represents the form as plain HTML, without the classes of the _Result_ tab and without event handlers. The browser validates this form on submit.
-
-The generator uses Tailwind CSS and is quite good adapted also for your mobile phone screen.
-
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## JSON format
 
