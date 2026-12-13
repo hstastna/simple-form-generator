@@ -5,7 +5,7 @@ import { DEFAULT_FORM_CONFIG } from '@/constants';
 import { canAccessStorage, useFormContext } from '@/context/FormContext';
 
 const buttonClassName =
-  'shrink-0 flex items-center gap-1.5 px-2 py-1 text-sm font-medium rounded border border-gray-500 bg-gray-200 text-gray-700 hover:border-gray-700 hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-neutral-500 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:bg-neutral-700 dark:focus-visible:outline-blue-400';
+  'shrink-0 flex items-center gap-1.5 h-8 px-3 text-sm font-medium rounded-md bg-gray-500 text-white transition-colors hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 motion-reduce:transition-none dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-500 dark:hover:text-white dark:focus-visible:outline-green-400';
 
 export const StorageButtons: FC = () => {
   const { jsonConfig, savedConfig, saveConfig, removeSavedConfig } =
