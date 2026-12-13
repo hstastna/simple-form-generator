@@ -4,8 +4,15 @@ import { LuSave, LuTrash2 } from 'react-icons/lu';
 import { DEFAULT_FORM_CONFIG } from '@/constants';
 import { canAccessStorage, useFormContext } from '@/context/FormContext';
 
-const buttonClassName =
-  'shrink-0 flex items-center gap-1.5 h-8 px-3 text-sm font-medium rounded-md bg-gray-500 text-white transition-colors hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 motion-reduce:transition-none dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-500 dark:hover:text-white dark:focus-visible:outline-green-400';
+const buttonClassName = `
+  flex h-8 shrink-0 items-center gap-1.5 px-3
+  rounded-md
+  text-sm font-medium text-white dark:text-neutral-300 dark:hover:text-white
+  bg-gray-500 hover:bg-gray-800 dark:bg-neutral-700 dark:hover:bg-neutral-500
+  focus-visible:outline-2 focus-visible:outline-offset-2
+  focus-visible:outline-green-700 dark:focus-visible:outline-green-400
+  transition-colors motion-reduce:transition-none
+`;
 
 export const StorageButtons: FC = () => {
   const { jsonConfig, savedConfig, saveConfig, removeSavedConfig } =

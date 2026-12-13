@@ -15,7 +15,11 @@ export const FormData: FC<FormDataProps> = ({ formData }) => (
     </h3>
 
     <pre
-      className="border border-gray-500 p-4 rounded overflow-x-auto text-sm dark:border-gray-400"
+      className="
+        overflow-x-auto p-4
+        rounded border border-gray-500 dark:border-gray-400
+        text-sm
+      "
       role="region"
       aria-label="Submitted form data in JSON format"
       tabIndex={0}

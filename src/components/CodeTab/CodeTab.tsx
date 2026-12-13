@@ -66,7 +66,14 @@ export const CodeTab: FC = () => {
         ) : (
           <>
             React + TypeScript component.{' '}
-            <code className="px-1.5 py-0.5 whitespace-nowrap bg-gray-200 border border-gray-300 text-gray-700 rounded dark:bg-neutral-800 dark:border-neutral-600 dark:text-neutral-300">
+            <code
+              className="
+                px-1.5 py-0.5
+                rounded border border-gray-300 dark:border-neutral-600
+                whitespace-nowrap text-gray-700 dark:text-neutral-300
+                bg-gray-200 dark:bg-neutral-800
+              "
+            >
               react-hook-form
             </code>{' '}
             package
@@ -98,11 +105,30 @@ export const CodeTab: FC = () => {
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveVariant(variant)}
                   onKeyDown={(event) => handleKeyDown(event, index)}
-                  className={`shrink-0 first:rounded-tl-md last:rounded-tr-md px-4 py-2 leading-5 font-medium max-sm:px-3 bg-no-repeat bg-top bg-size-[100%_4px] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400 motion-reduce:transition-none ${
-                    isActive
-                      ? 'pt-2.5 pb-1.5 text-base bg-white text-green-700 bg-linear-to-r from-green-700 to-lime-500 dark:bg-neutral-950 dark:text-green-400'
-                      : 'text-sm bg-gray-500 text-white hover:bg-gray-800 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-500 dark:hover:text-white'
-                  }`}
+                  className={`
+                    shrink-0 px-4 py-2 max-sm:px-3
+                    first:rounded-tl-md last:rounded-tr-md
+                    leading-5 font-medium
+                    bg-size-[100%_4px] bg-top bg-no-repeat
+                    focus-visible:outline-2 focus-visible:outline-offset-2
+                    focus-visible:outline-green-400
+                    transition-all motion-reduce:transition-none
+                    ${
+                      isActive
+                        ? `
+                          pt-2.5 pb-1.5
+                          text-base text-green-700 dark:text-green-400
+                          bg-white dark:bg-neutral-950
+                          bg-linear-to-r from-green-700 to-lime-500
+                        `
+                        : `
+                          text-sm text-white dark:text-neutral-300
+                          dark:hover:text-white
+                          bg-gray-500 hover:bg-gray-800
+                          dark:bg-neutral-700 dark:hover:bg-neutral-500
+                        `
+                    }
+                  `}
                 >
                   {variant.label}
                 </button>
@@ -110,7 +136,12 @@ export const CodeTab: FC = () => {
             })}
           </div>
 
-          <span className="ml-auto font-mono text-sm text-gray-300 max-sm:hidden dark:text-neutral-300">
+          <span
+            className="
+              ml-auto max-sm:hidden
+              font-mono text-sm text-gray-300 dark:text-neutral-300
+            "
+          >
             {isHtml ? 'GeneratedForm.html' : 'GeneratedForm.tsx'}
           </span>
           <CopyButton text={code} />
@@ -131,7 +162,17 @@ export const CodeTab: FC = () => {
               'aria-describedby': codeHintId,
             }),
           ]}
-          className="max-h-128 overflow-auto rounded-b-md text-sm focus-within:[outline-style:auto] focus-within:-outline-offset-2 [&_.cm-editor.cm-focused]:outline-none! [&_.cm-content]:py-3! [&_.cm-gutters]:border-none! [&_.cm-gutters]:bg-white! dark:[&_.cm-editor]:bg-neutral-950! dark:[&_.cm-gutters]:bg-neutral-950!"
+          className="
+            max-h-128 overflow-auto
+            rounded-b-md
+            text-sm
+            focus-within:-outline-offset-2 focus-within:[outline-style:auto]
+            [&_.cm-editor.cm-focused]:outline-none!
+            dark:[&_.cm-editor]:bg-neutral-950!
+            [&_.cm-content]:py-3!
+            [&_.cm-gutters]:border-none! [&_.cm-gutters]:bg-white!
+            dark:[&_.cm-gutters]:bg-neutral-950!
+          "
           theme={isDarkMode ? 'dark' : 'light'}
           onKeyDown={(event) => {
             if (event.key === 'Escape') {

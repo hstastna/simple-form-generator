@@ -50,3 +50,4 @@
 - Tailwind CSS v4 dropped `cursor: pointer` on buttons; a base-layer rule in `src/app/globals.css` restores it.
 - Never use deprecated Tailwind class names, such as `bg-gradient-to-*` (now `bg-linear-to-*`). Tailwind CSS v4 still accepts them, and only the Tailwind VS Code extension reports them.
 - Dark mode follows `prefers-color-scheme` via `dark:` variants. Use `neutral-*`, not the blue-tinted `gray-*`, for filled dark surfaces.
+- Split a class list of 6+ classes that overflows 80 characters into one line per kind: layout, border, text, background, effects, focus, transition. Each line follows Tailwind's official order, `hover:` and `dark:` included. Sort plugins would undo this. `src/formThemes.ts` keeps one-line strings: the generated code copies them.

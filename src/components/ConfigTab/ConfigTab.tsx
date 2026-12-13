@@ -42,7 +42,19 @@ export const ConfigTab: FC = () => {
               'aria-invalid': parseError ? 'true' : 'false',
             }),
           ]}
-          className="h-128 border border-gray-500 rounded-md overflow-auto text-sm focus-within:[outline-style:auto] focus-within:outline-offset-2 [&_.cm-editor.cm-focused]:outline-none! [&_.cm-content]:py-3! [&_.cm-gutters]:border-none! [&_.cm-gutters]:bg-white! dark:border-gray-400 dark:[&_.cm-editor]:bg-neutral-950! dark:[&_.cm-gutters]:bg-neutral-950! dark:[&_.cm-activeLine]:bg-neutral-900! dark:[&_.cm-activeLineGutter]:bg-neutral-900!"
+          className="
+            h-128 overflow-auto
+            rounded-md border border-gray-500 dark:border-gray-400
+            text-sm
+            focus-within:outline-offset-2 focus-within:[outline-style:auto]
+            [&_.cm-editor.cm-focused]:outline-none!
+            dark:[&_.cm-editor]:bg-neutral-950!
+            [&_.cm-content]:py-3!
+            [&_.cm-gutters]:border-none! [&_.cm-gutters]:bg-white!
+            dark:[&_.cm-gutters]:bg-neutral-950!
+            dark:[&_.cm-activeLine]:bg-neutral-900!
+            dark:[&_.cm-activeLineGutter]:bg-neutral-900!
+          "
           theme={isDarkMode ? 'dark' : 'light'}
           onChange={setJsonConfig}
           onKeyDown={(event) => {
@@ -66,15 +78,36 @@ export const ConfigTab: FC = () => {
           id={editorHintId}
           className="mt-4 text-sm text-gray-600 dark:text-gray-400"
         >
-          <kbd className="px-1.5 py-0.5 bg-gray-200 border border-gray-300 text-gray-700 rounded dark:bg-neutral-800 dark:border-neutral-600 dark:text-neutral-300">
+          <kbd
+            className="
+              px-1.5 py-0.5
+              rounded border border-gray-300 dark:border-neutral-600
+              text-gray-700 dark:text-neutral-300
+              bg-gray-200 dark:bg-neutral-800
+            "
+          >
             Tab
           </kbd>{' '}
           to indent,{' '}
-          <kbd className="ml-1 max-sm:ml-0 px-1.5 py-0.5 bg-gray-200 border border-gray-300 text-gray-700 rounded dark:bg-neutral-800 dark:border-neutral-600 dark:text-neutral-300">
+          <kbd
+            className="
+              ml-1 px-1.5 py-0.5 max-sm:ml-0
+              rounded border border-gray-300 dark:border-neutral-600
+              text-gray-700 dark:text-neutral-300
+              bg-gray-200 dark:bg-neutral-800
+            "
+          >
             Shift+Tab
           </kbd>{' '}
           to unindent,{' '}
-          <kbd className="ml-1 max-sm:ml-0 px-1.5 py-0.5 bg-gray-200 border border-gray-300 text-gray-700 rounded dark:bg-neutral-800 dark:border-neutral-600 dark:text-neutral-300">
+          <kbd
+            className="
+              ml-1 px-1.5 py-0.5 max-sm:ml-0
+              rounded border border-gray-300 dark:border-neutral-600
+              text-gray-700 dark:text-neutral-300
+              bg-gray-200 dark:bg-neutral-800
+            "
+          >
             Esc
           </kbd>{' '}
           to exit the editor

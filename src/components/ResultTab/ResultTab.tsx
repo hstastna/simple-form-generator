@@ -83,7 +83,13 @@ export const ResultTab: FC = () => {
     <div id="panel-result" role="tabpanel" aria-labelledby="tab-result">
       <a
         href="#form-buttons"
-        className="sr-only focus:not-sr-only focus:block focus:p-6 focus:mb-4 focus:bg-blue-100 focus:text-blue-700 focus:font-medium focus:rounded-md focus:shadow-sm dark:focus:bg-blue-900 dark:focus:text-blue-100"
+        className="
+          sr-only focus:not-sr-only focus:mb-4 focus:block focus:p-6
+          focus:rounded-md
+          focus:font-medium focus:text-blue-700 dark:focus:text-blue-100
+          focus:bg-blue-100 dark:focus:bg-blue-900
+          focus:shadow-sm
+        "
       >
         Skip to form controls
       </a>

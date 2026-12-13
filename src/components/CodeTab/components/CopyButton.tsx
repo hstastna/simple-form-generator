@@ -50,11 +50,28 @@ export const CopyButton: FC<CopyButtonProps> = ({ text }) => {
         type="button"
         aria-label="Copy"
         onClick={copyText}
-        className={`flex items-center gap-1.5 h-8 px-3 text-sm font-medium rounded-md border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400 motion-reduce:transition-none ${
-          status === 'copied'
-            ? 'border-transparent bg-origin-border bg-linear-to-r from-green-700 to-lime-500 text-gray-950 dark:text-neutral-950'
-            : 'border-transparent bg-gray-500 text-white hover:bg-gray-800 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-500 dark:hover:text-white'
-        }`}
+        className={`
+          flex h-8 items-center gap-1.5 px-3
+          rounded-md border
+          text-sm font-medium
+          focus-visible:outline-2 focus-visible:outline-offset-2
+          focus-visible:outline-green-400
+          transition-colors motion-reduce:transition-none
+          ${
+            status === 'copied'
+              ? `
+                border-transparent
+                text-gray-950 dark:text-neutral-950
+                bg-linear-to-r from-green-700 to-lime-500 bg-origin-border
+              `
+              : `
+                border-transparent
+                text-white dark:text-neutral-300 dark:hover:text-white
+                bg-gray-500 hover:bg-gray-800
+                dark:bg-neutral-700 dark:hover:bg-neutral-500
+              `
+          }
+        `}
       >
         <StatusIcon aria-hidden="true" />
         <span className="max-sm:hidden">
