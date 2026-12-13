@@ -1,8 +1,12 @@
 ## Simple Form Generator
 
-![Simple Form Generator](./public/fox-image.png)
+<p align="center">
+  <img src="./public/fox-image.png" alt="Simple Form Generator">
+</p>
 
 Simple Form Generator is an app for you to generate forms for your apps, based on a specified JSON configuration.
+
+**🚀 Live app: [form.hstastna.com](https://form.hstastna.com/)**, self-hosted with [Kamal](https://kamal-deploy.org/).
 
 The application consists of three tabs:
 _Config_ – to add the form configuration in JSON format
