@@ -6,7 +6,7 @@ import { FormProvider, useFormContext } from '@/context/FormContext';
 import { tailwindFormTheme } from '@/formThemes';
 import { generateFormCode } from '@/generateFormCode';
 import { formConfigSchema } from '@/schemas/formConfigSchema';
-import { ResultTab } from './ResultTab';
+import { ResultTab } from '@/components/ResultTab/ResultTab';
 
 const config = JSON.stringify({
   title: 'Handler form',

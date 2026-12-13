@@ -3,7 +3,7 @@ import { describe, it, expect, afterEach, jest } from '@jest/globals';
 import { FC } from 'react';
 import { FormProvider, useFormContext } from '@/context/FormContext';
 import { tailwindFormTheme } from '@/formThemes';
-import { CodeTab } from './CodeTab';
+import { CodeTab } from '@/components/CodeTab/CodeTab';
 
 const ConfigLoader: FC<{ json: string }> = ({ json }) => {
   const { setJsonConfig } = useFormContext();

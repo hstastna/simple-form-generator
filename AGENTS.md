@@ -9,9 +9,10 @@
 
 ## Structure
 
-- `src/app` holds the App Router files. Each tab lives in `src/components/tabs/<TabName>/`, with a `components/` folder for its own parts.
+- `src/app` holds the App Router files. Each tab lives in `src/components/<TabName>/`, with a `components/` folder for its own parts.
 - `src/schemas` holds the zod schemas of the JSON config, `src/context` the shared form state. The rest sits in `src/constants.ts`, `src/utils.ts` and `src/formActions.ts`.
 - `@/` maps to `src/` — import as `@/components/...`, not with long relative paths.
+- Tests sit in a `__tests__/` folder next to the files they test.
 
 ## Form renderer
 

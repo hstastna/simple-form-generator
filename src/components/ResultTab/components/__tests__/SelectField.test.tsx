@@ -3,8 +3,8 @@ import { describe, it, expect } from '@jest/globals';
 import { FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { getValidationRules } from '@/utils';
-import { ResultFormData } from '../ResultTab';
-import { SelectField } from './SelectField';
+import { ResultFormData } from '@/components/ResultTab/ResultTab';
+import { SelectField } from '@/components/ResultTab/components/SelectField';
 
 type HarnessProps = {
   required?: boolean;

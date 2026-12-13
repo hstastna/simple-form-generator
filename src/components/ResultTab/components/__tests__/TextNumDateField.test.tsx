@@ -4,9 +4,9 @@ import { FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { tailwindFormTheme } from '@/formThemes';
 import { getValidationRules } from '@/utils';
-import { ResultFormData } from '../ResultTab';
-import { FormFieldType } from './FormField';
-import { TextNumDateField } from './TextNumDateField';
+import { ResultFormData } from '@/components/ResultTab/ResultTab';
+import { FormFieldType } from '@/components/ResultTab/components/FormField';
+import { TextNumDateField } from '@/components/ResultTab/components/TextNumDateField';
 
 type HarnessProps = {
   type?: Extract<FormFieldType, 'text' | 'number' | 'date' | 'time'>;

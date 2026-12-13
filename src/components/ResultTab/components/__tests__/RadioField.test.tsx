@@ -3,8 +3,8 @@ import { describe, it, expect } from '@jest/globals';
 import { FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { getValidationRules } from '@/utils';
-import { ResultFormData } from '../ResultTab';
-import { RadioField } from './RadioField';
+import { ResultFormData } from '@/components/ResultTab/ResultTab';
+import { RadioField } from '@/components/ResultTab/components/RadioField';
 
 const Group: FC<{ required?: boolean }> = ({ required }) => {
   const { register } = useForm<ResultFormData>();

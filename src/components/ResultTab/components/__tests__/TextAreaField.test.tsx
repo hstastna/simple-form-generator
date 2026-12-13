@@ -3,8 +3,8 @@ import { describe, it, expect } from '@jest/globals';
 import { FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { getValidationRules } from '@/utils';
-import { ResultFormData } from '../ResultTab';
-import { TextAreaField } from './TextAreaField';
+import { ResultFormData } from '@/components/ResultTab/ResultTab';
+import { TextAreaField } from '@/components/ResultTab/components/TextAreaField';
 
 type HarnessProps = {
   label?: string;

@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, it, expect, afterEach, jest } from '@jest/globals';
 import { CONFIG_STORAGE_KEY } from '@/constants';
 import { FormProvider } from '@/context/FormContext';
-import { ConfigTab } from './ConfigTab';
+import { ConfigTab } from '@/components/ConfigTab/ConfigTab';
 
 const renderConfigTab = () => {
   render(

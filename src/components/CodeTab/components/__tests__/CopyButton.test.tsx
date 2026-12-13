@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, it, expect, afterEach, jest } from '@jest/globals';
-import { CopyButton } from './CopyButton';
+import { CopyButton } from '@/components/CodeTab/components/CopyButton';
 
 const mockClipboard = (writeText: (text: string) => Promise<void>) => {
   Object.defineProperty(navigator, 'clipboard', {

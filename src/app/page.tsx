@@ -1,8 +1,8 @@
 'use client';
 
-import { CodeTab } from '@/components/tabs/CodeTab/CodeTab';
-import { ConfigTab } from '@/components/tabs/ConfigTab/ConfigTab';
-import { ResultTab } from '@/components/tabs/ResultTab/ResultTab';
+import { CodeTab } from '@/components/CodeTab/CodeTab';
+import { ConfigTab } from '@/components/ConfigTab/ConfigTab';
+import { ResultTab } from '@/components/ResultTab/ResultTab';
 import { tabs } from '@/constants';
 import { FormProvider } from '@/context/FormContext';
 import { getNextTabIndex } from '@/utils';
