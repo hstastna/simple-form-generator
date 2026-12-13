@@ -82,7 +82,7 @@ export const CodeTab: FC = () => {
           <div
             role="tablist"
             aria-label="Code variants"
-            className="flex grow gap-2 self-end overflow-x-auto pt-2"
+            className="flex grow self-end overflow-x-auto pt-2"
           >
             {codeVariants.map((variant, index) => {
               const isActive = variant === activeVariant;
@@ -98,10 +98,10 @@ export const CodeTab: FC = () => {
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveVariant(variant)}
                   onKeyDown={(event) => handleKeyDown(event, index)}
-                  className={`shrink-0 rounded-t-md px-4 py-2 leading-5 font-medium max-sm:px-3 bg-no-repeat bg-top bg-size-[100%_4px] transition-all motion-reduce:transition-none ${
+                  className={`shrink-0 first:rounded-tl-md last:rounded-tr-md px-4 py-2 leading-5 font-medium max-sm:px-3 bg-no-repeat bg-top bg-size-[100%_4px] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400 motion-reduce:transition-none ${
                     isActive
-                      ? 'text-base bg-white text-green-700 bg-linear-to-r from-green-700 to-lime-500 dark:bg-neutral-950 dark:text-green-400'
-                      : 'text-sm bg-gray-500 text-white hover:bg-gray-400 hover:text-gray-950 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-600 dark:hover:text-white'
+                      ? 'pt-2.5 pb-1.5 text-base bg-white text-green-700 bg-linear-to-r from-green-700 to-lime-500 dark:bg-neutral-950 dark:text-green-400'
+                      : 'text-sm bg-gray-500 text-white hover:bg-gray-800 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-500 dark:hover:text-white'
                   }`}
                 >
                   {variant.label}
