@@ -59,10 +59,10 @@ const Home: FC = () => {
                 tabIndex={activeTab === tab ? 0 : -1}
                 onClick={() => setActiveTab(tab)}
                 onKeyDown={(event) => handleKeyDown(event, tab)}
-                className={`-mb-px flex items-center gap-2 pb-3.5 leading-7 capitalize bg-no-repeat bg-bottom bg-size-[100%_4px] transition-all motion-reduce:transition-none ${
+                className={`-mb-px flex items-center gap-2 pb-2.5 leading-7 capitalize bg-no-repeat bg-bottom bg-size-[100%_4px] transition-all motion-reduce:transition-none ${
                   activeTab === tab
                     ? 'font-semibold text-xl text-green-700 bg-linear-to-r from-green-700 to-lime-500 dark:text-green-400'
-                    : 'font-medium text-lg text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
+                    : 'font-medium text-lg text-gray-600 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white'
                 }`}
               >
                 {tabIcons[tab]}

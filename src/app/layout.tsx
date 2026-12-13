@@ -26,37 +26,34 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => {
   return (
     <html lang="en">
       <body className={inter.className}>
-        <div
-          className="container mx-auto px-4 pt-15 pb-12 max-w-240"
-          tabIndex={-1}
-        >
+        <div className="container mx-auto px-4 py-10 max-w-240" tabIndex={-1}>
           <header className="relative mb-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-8 md:before:absolute md:before:top-0 md:before:right-3 md:before:h-56 md:before:w-56 md:before:rotate-3 md:before:rounded-md md:before:bg-gray-300 dark:md:before:bg-neutral-800">
-            <div className="pb-1">
+            <div className="lg:flex lg:flex-wrap lg:items-center lg:gap-x-3">
               <h1 className="text-4xl font-bold bg-linear-to-r from-green-700 via-green-400 to-lime-600 bg-clip-text text-transparent dark:from-green-400 dark:via-none dark:to-lime-500">
                 Simple Form Generator
               </h1>
-              <p className="text-lg text-pretty text-gray-600 dark:text-gray-400">
+              <p className="text-lg text-pretty text-gray-600 lg:order-1 lg:basis-full dark:text-gray-400">
                 Build forms from JSON configuration for your React project!
               </p>
 
-              <div className="mt-6 flex items-center gap-4 text-green-600 dark:text-green-600">
+              <div className="mt-6 flex items-center gap-3 lg:mt-0">
                 <a
                   href="https://github.com/hstastna/simple-form-generator"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub repository (opens in a new tab)"
-                  className="hover:text-green-700 dark:hover:text-green-500"
+                  className="transition-colors hover:text-green-400 motion-reduce:transition-none dark:hover:text-green-400"
                 >
-                  <FaGithub aria-hidden="true" className="h-8 w-8" />
+                  <FaGithub aria-hidden="true" className="h-6 w-6" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/hstastna/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile (opens in a new tab)"
-                  className="hover:text-green-700 dark:hover:text-green-500"
+                  className="transition-colors hover:text-green-400 motion-reduce:transition-none dark:hover:text-green-400"
                 >
-                  <FaLinkedin aria-hidden="true" className="h-8 w-8" />
+                  <FaLinkedin aria-hidden="true" className="h-6 w-6" />
                 </a>
               </div>
             </div>
