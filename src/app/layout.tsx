@@ -42,7 +42,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub repository (opens in a new tab)"
-                  className="transition-colors hover:text-green-400 motion-reduce:transition-none dark:hover:text-green-400"
+                  className="transition-colors hover:text-green-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 motion-reduce:transition-none dark:hover:text-[#00ff00] dark:focus-visible:outline-green-400"
                 >
                   <FaGithub aria-hidden="true" className="h-6 w-6" />
                 </a>
@@ -51,7 +51,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile (opens in a new tab)"
-                  className="transition-colors hover:text-green-400 motion-reduce:transition-none dark:hover:text-green-400"
+                  className="transition-colors hover:text-green-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 motion-reduce:transition-none dark:hover:text-[#00ff00] dark:focus-visible:outline-green-400"
                 >
                   <FaLinkedin aria-hidden="true" className="h-6 w-6" />
                 </a>

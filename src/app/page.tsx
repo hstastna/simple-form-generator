@@ -41,7 +41,7 @@ const Home: FC = () => {
   return (
     <main>
       <FormProvider>
-        <div className="mb-6 w-fit border-b border-neutral-300 dark:border-neutral-700">
+        <div className="mb-6 w-fit border-b px-3 border-neutral-300 dark:border-neutral-700">
           <nav
             className="flex gap-8 max-sm:gap-5"
             role="tablist"
@@ -59,7 +59,7 @@ const Home: FC = () => {
                 tabIndex={activeTab === tab ? 0 : -1}
                 onClick={() => setActiveTab(tab)}
                 onKeyDown={(event) => handleKeyDown(event, tab)}
-                className={`-mb-px flex items-center gap-2 pb-2.5 leading-7 capitalize bg-no-repeat bg-bottom bg-size-[100%_4px] transition-all motion-reduce:transition-none ${
+                className={`-mx-3 -mb-px flex items-center px-3 gap-2 pb-2.5 leading-7 capitalize bg-no-repeat bg-bottom bg-size-[100%_4px] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 motion-reduce:transition-none dark:focus-visible:outline-green-400 ${
                   activeTab === tab
                     ? 'font-semibold text-xl text-green-700 bg-linear-to-r from-green-700 to-lime-500 dark:text-green-400'
                     : 'font-medium text-lg text-gray-600 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white'
