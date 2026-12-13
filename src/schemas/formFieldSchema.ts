@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { commonHtmlAttributes } from './shared/commonHtmlAttributes';
-import { eventHandlerAttributes } from './shared/eventHandlerAttributes';
-import { formOwnerAttributes } from './shared/formOwnerAttributes';
+import { commonHtmlAttributes } from './commonHtmlAttributes';
+import { eventHandlerAttributes } from './eventHandlerAttributes';
+import { formOwnerAttributes } from './formOwnerAttributes';
 
 export const formFieldTypes = [
   'number',
@@ -112,7 +112,6 @@ const textareaAttributes = {
 };
 
 const formFieldVariants = z.discriminatedUnion('type', [
-  // Textarea schema
   z
     .object({
       type: z.literal('textarea'),
@@ -154,7 +153,6 @@ const formFieldVariants = z.discriminatedUnion('type', [
     .omit({ label: true })
     .strict(),
 
-  // All other input types schema
   z
     .object({
       type: z

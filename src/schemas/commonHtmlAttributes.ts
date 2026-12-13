@@ -25,7 +25,6 @@ export const commonHtmlAttributes = {
   autoFocus: z.boolean().optional(),
   form: z.string().optional(),
 
-  // Accessibility attributes
   'aria-label': z.string().optional(),
   'aria-describedby': z.string().optional(),
   'aria-labelledby': z.string().optional(),

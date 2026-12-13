@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { commonHtmlAttributes } from './shared/commonHtmlAttributes';
-import { eventHandlerAttributes } from './shared/eventHandlerAttributes';
-import { formOwnerAttributes } from './shared/formOwnerAttributes';
+import { commonHtmlAttributes } from './commonHtmlAttributes';
+import { eventHandlerAttributes } from './eventHandlerAttributes';
+import { formOwnerAttributes } from './formOwnerAttributes';
 
 const buttonAttributes = {
   type: z.enum(['button', 'submit', 'reset']).optional(),

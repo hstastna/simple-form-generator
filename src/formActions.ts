@@ -2,7 +2,7 @@ import { SyntheticEvent } from 'react';
 import {
   EventHandlerName,
   eventHandlerNames,
-} from '@/schemas/shared/eventHandlerAttributes';
+} from '@/schemas/eventHandlerAttributes';
 
 export const formActionNames = ['reset', 'clear'] as const;
 
