@@ -4,7 +4,7 @@
   <img src="./public/fox-image.png" alt="Simple Form Generator" width="400">
 </p>
 
-Simple Form Generator is an app for you to generate forms for your apps, based on a specified JSON configuration.
+Simple Form Generator is an app for you to generate forms for your apps, based on a specified JSON configuration. You write the JSON config, try out your form right away, and copy its code straight into your own project.
 
 **🚀 Live app: [form.hstastna.com](https://form.hstastna.com/)**, self-hosted with [Kamal](https://kamal-deploy.org/).
 
@@ -134,20 +134,18 @@ npm test
 
 ## Further improvements/coming soon:
 
-This project is fresh, hence lots of improvements can be done, for example:
+Lots of improvements can still be done, for example:
 
-- extend the _Code_ tab with more output formats to choose from: a React component in plain JavaScript, or a matching CSS stylesheet for the _HTML_ subtab, possibly also using styled components with React
+- add more subtabs to the _Code_ tab: a React component in plain JavaScript, a matching CSS stylesheet for the _HTML_ subtab, or a React component styled with styled components
 - make the data entered in the generated forms persistent while switching between the tabs, even before clicking on Submit button (can be useful when playing with the various data and setting the proper JSON attributes to make the inputs work as expected)
-- improve state management, consider getting rid of the Context eventually
 - enable the [React Compiler](https://react.dev/learn/react-compiler) (`reactCompiler: true` in `next.config.ts` + `babel-plugin-react-compiler`) for automatic memoization
-- simplify CSS, maybe add custom utility classes and use them
+- extract repeated Tailwind CSS class combinations into custom utilities with `@utility`
 - add detailed documentation and examples for advanced usage
-
-Later:
-
 - add internationalization (i18n) support for multiple languages
 - implement a drag-and-drop interface for building forms
 - enhance the UI/UX with more themes and customization options
 - provide a library of pre-built form templates
 
 I appreciate your interest and support as I continue to enhance and expand this project. Enjoy using the Simple Form Generator!
+
+🦊 💪
