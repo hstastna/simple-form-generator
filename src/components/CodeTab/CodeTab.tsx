@@ -173,6 +173,12 @@ export const CodeTab: FC = () => {
             [&_.cm-content]:py-3!
             [&_.cm-gutters]:border-none! [&_.cm-gutters]:bg-white!
             dark:[&_.cm-gutters]:bg-neutral-950!
+            [&_.cm-activeLine]:bg-gray-200!
+            dark:[&_.cm-activeLine]:bg-neutral-800!
+            [&_.cm-activeLineGutter]:bg-gray-200!
+            dark:[&_.cm-activeLineGutter]:bg-neutral-800!
+            [&_.cm-focused_.cm-matchingBracket]:text-neutral-950!
+            [&_.cm-focused_.cm-matchingBracket]:bg-fuchsia-500!
           "
           theme={isDarkMode ? 'dark' : 'light'}
           onKeyDown={(event) => {
@@ -183,8 +189,6 @@ export const CodeTab: FC = () => {
           basicSetup={{
             lineNumbers: true,
             foldGutter: true,
-            highlightActiveLine: false,
-            highlightActiveLineGutter: false,
             closeBrackets: false,
             autocompletion: false,
           }}

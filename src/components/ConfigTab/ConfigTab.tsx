@@ -53,8 +53,12 @@ export const ConfigTab: FC = () => {
             [&_.cm-content]:py-3!
             [&_.cm-gutters]:border-none! [&_.cm-gutters]:bg-white!
             dark:[&_.cm-gutters]:bg-neutral-950!
-            dark:[&_.cm-activeLine]:bg-neutral-900!
-            dark:[&_.cm-activeLineGutter]:bg-neutral-900!
+            [&_.cm-activeLine]:bg-gray-200!
+            dark:[&_.cm-activeLine]:bg-neutral-800!
+            [&_.cm-activeLineGutter]:bg-gray-200!
+            dark:[&_.cm-activeLineGutter]:bg-neutral-800!
+            [&_.cm-focused_.cm-matchingBracket]:text-neutral-950!
+            [&_.cm-focused_.cm-matchingBracket]:bg-fuchsia-500!
           "
           theme={isDarkMode ? 'dark' : 'light'}
           onChange={setJsonConfig}
