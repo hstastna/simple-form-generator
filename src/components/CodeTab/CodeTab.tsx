@@ -3,7 +3,8 @@
 import { FC, KeyboardEvent, useState } from 'react';
 import CodeMirror, { EditorView } from '@uiw/react-codemirror';
 import { html } from '@codemirror/lang-html';
-import { javascript } from '@codemirror/lang-javascript';
+import { javascript, tsxLanguage } from '@codemirror/lang-javascript';
+import { NodeProp } from '@lezer/common';
 import { codeVariants } from '@/constants';
 import { useFormContext } from '@/context/FormContext';
 import { generateFormCode } from '@/generateFormCode';
@@ -13,6 +14,22 @@ import { getNextTabIndex } from '@/utils';
 import { CopyButton } from './components/CopyButton';
 
 const codeHintId = 'form-code-hint';
+
+// @lezer/javascript pairs only "</" with ">", so "<div>" got no bracket match
+const tsxWithTagPairs = [
+  tsxLanguage.configure({
+    props: [
+      NodeProp.closedBy.add({
+        JSXStartTag: ['JSXEndTag', 'JSXSelfCloseEndTag'],
+      }),
+      NodeProp.openedBy.add({
+        JSXEndTag: ['JSXStartTag', 'JSXStartCloseTag'],
+        JSXSelfCloseEndTag: ['JSXStartTag'],
+      }),
+    ],
+  }),
+  javascript({ jsx: true, typescript: true }).support,
+];
 
 export const CodeTab: FC = () => {
   const { formConfig, parseError } = useFormContext();
@@ -164,7 +181,7 @@ export const CodeTab: FC = () => {
           height="100%"
           readOnly
           extensions={[
-            isHtml ? html() : javascript({ jsx: true, typescript: true }),
+            isHtml ? html() : tsxWithTagPairs,
             EditorView.contentAttributes.of({
               'aria-label': isHtml
                 ? 'Generated HTML code'
