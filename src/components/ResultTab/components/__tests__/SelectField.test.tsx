@@ -6,12 +6,15 @@ import { getValidationRules } from '@/utils';
 import { ResultFormData } from '@/components/ResultTab/ResultTab';
 import { SelectField } from '@/components/ResultTab/components/SelectField';
 
-type HarnessProps = {
+type RegisteredSelectFieldProps = {
   required?: boolean;
   defaultValue?: string;
 };
 
-const Harness: FC<HarnessProps> = ({ required, ...props }) => {
+const RegisteredSelectField: FC<RegisteredSelectFieldProps> = ({
+  required,
+  ...props
+}) => {
   const { register } = useForm<ResultFormData>();
 
   return (
@@ -32,13 +35,13 @@ const Harness: FC<HarnessProps> = ({ required, ...props }) => {
 
 describe('SelectField', () => {
   it('names the select with the label from the JSON config', () => {
-    render(<Harness />);
+    render(<RegisteredSelectField />);
 
     expect(screen.getByLabelText('Plan')).toBe(screen.getByRole('combobox'));
   });
 
   it('renders each option with its label as text and its value', () => {
-    render(<Harness />);
+    render(<RegisteredSelectField />);
 
     expect(
       screen
@@ -51,13 +54,13 @@ describe('SelectField', () => {
   });
 
   it('preselects the option from the defaultValue key in the JSON config', () => {
-    render(<Harness defaultValue="pro" />);
+    render(<RegisteredSelectField defaultValue="pro" />);
 
     expect(screen.getByRole<HTMLSelectElement>('combobox').value).toBe('pro');
   });
 
   it('marks a required select with the required mark and attribute', () => {
-    render(<Harness required />);
+    render(<RegisteredSelectField required />);
 
     expect(
       screen.getByRole<HTMLSelectElement>('combobox', {

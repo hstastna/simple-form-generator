@@ -6,7 +6,7 @@ import { getValidationRules } from '@/utils';
 import { ResultFormData } from '@/components/ResultTab/ResultTab';
 import { CheckboxField } from '@/components/ResultTab/components/CheckboxField';
 
-type HarnessProps = {
+type RegisteredCheckboxFieldProps = {
   label?: string;
   required?: boolean;
   checked?: boolean;
@@ -14,7 +14,10 @@ type HarnessProps = {
   'aria-label'?: string;
 };
 
-const Harness: FC<HarnessProps> = ({ required, ...props }) => {
+const RegisteredCheckboxField: FC<RegisteredCheckboxFieldProps> = ({
+  required,
+  ...props
+}) => {
   const { register } = useForm<ResultFormData>();
 
   return (
@@ -30,7 +33,7 @@ const Harness: FC<HarnessProps> = ({ required, ...props }) => {
 
 describe('CheckboxField', () => {
   it('names the checkbox with the label from the JSON config', () => {
-    render(<Harness label="Accept terms" />);
+    render(<RegisteredCheckboxField label="Accept terms" />);
 
     expect(screen.getByLabelText('Accept terms')).toBe(
       screen.getByRole('checkbox')
@@ -38,7 +41,7 @@ describe('CheckboxField', () => {
   });
 
   it('marks a required checkbox with the required mark and attribute', () => {
-    render(<Harness label="Accept terms" required />);
+    render(<RegisteredCheckboxField label="Accept terms" required />);
 
     const checkbox = screen.getByRole<HTMLInputElement>('checkbox');
     expect(checkbox.required).toBe(true);
@@ -48,13 +51,13 @@ describe('CheckboxField', () => {
   });
 
   it('omits required when the checkbox is optional', () => {
-    render(<Harness label="Accept terms" />);
+    render(<RegisteredCheckboxField label="Accept terms" />);
 
     expect(screen.getByRole<HTMLInputElement>('checkbox').required).toBe(false);
   });
 
   it('pins the checkbox given checked in the JSON config', () => {
-    render(<Harness label="Accept terms" checked />);
+    render(<RegisteredCheckboxField label="Accept terms" checked />);
 
     const checkbox = screen.getByRole<HTMLInputElement>('checkbox');
     fireEvent.click(checkbox);
@@ -63,7 +66,7 @@ describe('CheckboxField', () => {
   });
 
   it('ticks the checkbox given defaultChecked, and lets the user untick it', () => {
-    render(<Harness label="Accept terms" defaultChecked />);
+    render(<RegisteredCheckboxField label="Accept terms" defaultChecked />);
 
     const checkbox = screen.getByRole<HTMLInputElement>('checkbox');
     expect(checkbox.checked).toBe(true);
@@ -74,7 +77,7 @@ describe('CheckboxField', () => {
   });
 
   it('keeps the config aria-label on the input and renders no label element', () => {
-    render(<Harness aria-label="Accept terms" />);
+    render(<RegisteredCheckboxField aria-label="Accept terms" />);
 
     expect(screen.getByRole('checkbox').getAttribute('aria-label')).toBe(
       'Accept terms'

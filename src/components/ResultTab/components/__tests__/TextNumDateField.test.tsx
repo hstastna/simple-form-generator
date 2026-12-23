@@ -8,7 +8,7 @@ import { ResultFormData } from '@/components/ResultTab/ResultTab';
 import { FormFieldType } from '@/components/ResultTab/components/FormField';
 import { TextNumDateField } from '@/components/ResultTab/components/TextNumDateField';
 
-type HarnessProps = {
+type RegisteredTextNumDateFieldProps = {
   type?: Extract<FormFieldType, 'text' | 'number' | 'date' | 'time'>;
   label?: string;
   required?: boolean;
@@ -17,7 +17,11 @@ type HarnessProps = {
   'aria-label'?: string;
 };
 
-const Harness: FC<HarnessProps> = ({ type = 'text', required, ...props }) => {
+const RegisteredTextNumDateField: FC<RegisteredTextNumDateFieldProps> = ({
+  type = 'text',
+  required,
+  ...props
+}) => {
   const { control, register } = useForm<ResultFormData>();
 
   return (
@@ -35,25 +39,25 @@ const Harness: FC<HarnessProps> = ({ type = 'text', required, ...props }) => {
 
 describe('TextNumDateField', () => {
   it('names the input with the label from the JSON config', () => {
-    render(<Harness label="Nick" />);
+    render(<RegisteredTextNumDateField label="Nick" />);
 
     expect(screen.getByLabelText('Nick')).toBe(screen.getByRole('textbox'));
   });
 
   it('renders a number field from the type in the JSON config', () => {
-    render(<Harness label="Nick" type="number" />);
+    render(<RegisteredTextNumDateField label="Nick" type="number" />);
 
     expect(screen.getByLabelText<HTMLInputElement>('Nick').type).toBe('number');
   });
 
   it('renders a date field from the type in the JSON config', () => {
-    render(<Harness label="Nick" type="date" />);
+    render(<RegisteredTextNumDateField label="Nick" type="date" />);
 
     expect(screen.getByLabelText<HTMLInputElement>('Nick').type).toBe('date');
   });
 
   it('grays out the date format of an empty date input like a placeholder', () => {
-    render(<Harness label="Nick" type="date" />);
+    render(<RegisteredTextNumDateField label="Nick" type="date" />);
 
     const nick = screen.getByLabelText('Nick');
     expect(nick.className).toBe(tailwindFormTheme.emptyDateInput);
@@ -66,7 +70,7 @@ describe('TextNumDateField', () => {
   });
 
   it('grays out an empty time input the same way as a date input', () => {
-    render(<Harness label="Nick" type="time" />);
+    render(<RegisteredTextNumDateField label="Nick" type="time" />);
 
     const nick = screen.getByLabelText('Nick');
     expect(nick.className).toBe(tailwindFormTheme.emptyDateInput);
@@ -76,7 +80,13 @@ describe('TextNumDateField', () => {
   });
 
   it('keeps the text color of a date preset in the JSON config', () => {
-    render(<Harness label="Nick" type="date" defaultValue="2026-11-06" />);
+    render(
+      <RegisteredTextNumDateField
+        label="Nick"
+        type="date"
+        defaultValue="2026-11-06"
+      />
+    );
 
     expect(screen.getByLabelText('Nick').className).toBe(
       tailwindFormTheme.dateInput
@@ -84,7 +94,9 @@ describe('TextNumDateField', () => {
   });
 
   it('keeps the text color of a date pinned in the JSON config after the user empties it', () => {
-    render(<Harness label="Nick" type="date" value="2026-11-06" />);
+    render(
+      <RegisteredTextNumDateField label="Nick" type="date" value="2026-11-06" />
+    );
 
     const nick = screen.getByLabelText('Nick');
     fireEvent.change(nick, { target: { value: '' } });
@@ -93,7 +105,13 @@ describe('TextNumDateField', () => {
   });
 
   it('grays out a date input whose preset date is invalid', () => {
-    render(<Harness label="Nick" type="date" defaultValue="2026-02-30" />);
+    render(
+      <RegisteredTextNumDateField
+        label="Nick"
+        type="date"
+        defaultValue="2026-02-30"
+      />
+    );
 
     expect(screen.getByLabelText('Nick').className).toBe(
       tailwindFormTheme.emptyDateInput
@@ -101,7 +119,9 @@ describe('TextNumDateField', () => {
   });
 
   it('grays out a date input whose pinned date is invalid', () => {
-    render(<Harness label="Nick" type="date" value="2026-02-30" />);
+    render(
+      <RegisteredTextNumDateField label="Nick" type="date" value="2026-02-30" />
+    );
 
     expect(screen.getByLabelText('Nick').className).toBe(
       tailwindFormTheme.emptyDateInput
@@ -109,7 +129,7 @@ describe('TextNumDateField', () => {
   });
 
   it('predefines the input with the value from the JSON config', () => {
-    render(<Harness label="Nick" value="preset" />);
+    render(<RegisteredTextNumDateField label="Nick" value="preset" />);
 
     expect(screen.getByLabelText<HTMLInputElement>('Nick').value).toBe(
       'preset'
@@ -117,7 +137,7 @@ describe('TextNumDateField', () => {
   });
 
   it('pins the input given value in the JSON config', () => {
-    render(<Harness label="Nick" value="preset" />);
+    render(<RegisteredTextNumDateField label="Nick" value="preset" />);
 
     const nick = screen.getByLabelText<HTMLInputElement>('Nick');
     fireEvent.change(nick, { target: { value: 'typed by user' } });
@@ -126,7 +146,7 @@ describe('TextNumDateField', () => {
   });
 
   it('lets the user retype a defaultValue from the JSON config', () => {
-    render(<Harness label="Nick" defaultValue="preset" />);
+    render(<RegisteredTextNumDateField label="Nick" defaultValue="preset" />);
 
     const nick = screen.getByLabelText<HTMLInputElement>('Nick');
     fireEvent.change(nick, { target: { value: 'typed by user' } });
@@ -135,7 +155,7 @@ describe('TextNumDateField', () => {
   });
 
   it('lets an aria-label in the JSON config outrank the label', () => {
-    render(<Harness label="Nick" aria-label="Nickname" />);
+    render(<RegisteredTextNumDateField label="Nick" aria-label="Nickname" />);
 
     expect(screen.getByRole('textbox', { name: 'Nickname' })).toBe(
       screen.getByLabelText('Nick')
@@ -143,13 +163,13 @@ describe('TextNumDateField', () => {
   });
 
   it('wraps a single input in no group role', () => {
-    render(<Harness label="Nick" />);
+    render(<RegisteredTextNumDateField label="Nick" />);
 
     expect(screen.queryByRole('group')).toBeNull();
   });
 
   it('marks a required input with the required mark and attribute', () => {
-    render(<Harness label="Nick" required />);
+    render(<RegisteredTextNumDateField label="Nick" required />);
 
     expect(screen.getByRole<HTMLInputElement>('textbox').required).toBe(true);
     expect(document.querySelector('label')?.textContent).toContain(
@@ -158,7 +178,7 @@ describe('TextNumDateField', () => {
   });
 
   it('omits required when the input is optional', () => {
-    render(<Harness label="Nick" />);
+    render(<RegisteredTextNumDateField label="Nick" />);
 
     expect(screen.getByRole<HTMLInputElement>('textbox').required).toBe(false);
   });

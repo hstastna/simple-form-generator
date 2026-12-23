@@ -6,13 +6,16 @@ import { getValidationRules } from '@/utils';
 import { ResultFormData } from '@/components/ResultTab/ResultTab';
 import { TextAreaField } from '@/components/ResultTab/components/TextAreaField';
 
-type HarnessProps = {
+type RegisteredTextAreaFieldProps = {
   label?: string;
   required?: boolean;
   text?: string;
 };
 
-const Harness: FC<HarnessProps> = ({ required, ...props }) => {
+const RegisteredTextAreaField: FC<RegisteredTextAreaFieldProps> = ({
+  required,
+  ...props
+}) => {
   const { register } = useForm<ResultFormData>();
 
   return (
@@ -28,13 +31,13 @@ const Harness: FC<HarnessProps> = ({ required, ...props }) => {
 
 describe('TextAreaField', () => {
   it('names the textarea with the label from the JSON config', () => {
-    render(<Harness label="Bio" />);
+    render(<RegisteredTextAreaField label="Bio" />);
 
     expect(screen.getByLabelText('Bio')).toBe(screen.getByRole('textbox'));
   });
 
   it('predefines the text from the text key in the JSON config', () => {
-    render(<Harness label="Bio" text="preset bio" />);
+    render(<RegisteredTextAreaField label="Bio" text="preset bio" />);
 
     expect(screen.getByLabelText<HTMLTextAreaElement>('Bio').value).toBe(
       'preset bio'
@@ -42,7 +45,7 @@ describe('TextAreaField', () => {
   });
 
   it('lets the user retype the predefined text', () => {
-    render(<Harness label="Bio" text="preset bio" />);
+    render(<RegisteredTextAreaField label="Bio" text="preset bio" />);
 
     const bio = screen.getByLabelText<HTMLTextAreaElement>('Bio');
     fireEvent.change(bio, { target: { value: 'edited by user' } });
@@ -51,7 +54,7 @@ describe('TextAreaField', () => {
   });
 
   it('marks a required textarea with the required attribute', () => {
-    render(<Harness label="Bio" required />);
+    render(<RegisteredTextAreaField label="Bio" required />);
 
     expect(screen.getByRole<HTMLTextAreaElement>('textbox').required).toBe(
       true
