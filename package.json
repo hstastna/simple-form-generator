@@ -50,5 +50,8 @@
       "jsdom": "^29.1.1",
       "@types/jsdom": "^28.0.3"
     }
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
   }
 }
