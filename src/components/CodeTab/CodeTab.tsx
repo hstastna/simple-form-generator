@@ -84,7 +84,14 @@ export const CodeTab: FC = () => {
         )}
       </p>
 
-      <div className="overflow-hidden border border-gray-500 rounded-md dark:border-gray-400">
+      <div
+        className="
+          overflow-hidden
+          rounded-md border border-gray-500 dark:border-gray-400
+          has-[.cm-focused]:outline-offset-2
+          has-[.cm-focused]:[outline-style:auto]
+        "
+      >
         <div className="flex items-center gap-2 px-2 bg-gray-600 dark:bg-neutral-800">
           <div
             role="tablist"
@@ -110,8 +117,7 @@ export const CodeTab: FC = () => {
                     first:rounded-tl-md last:rounded-tr-md
                     leading-5 font-medium
                     bg-size-[100%_4px] bg-top bg-no-repeat
-                    focus-visible:outline-2 focus-visible:outline-offset-2
-                    focus-visible:outline-green-400
+                    focus-visible:outline-2 focus-visible:-outline-offset-2
                     transition-all motion-reduce:transition-none
                     ${
                       isActive
@@ -120,12 +126,15 @@ export const CodeTab: FC = () => {
                           text-base text-green-700 dark:text-green-400
                           bg-white dark:bg-neutral-950
                           bg-linear-to-r from-green-700 to-lime-500
+                          focus-visible:outline-green-700
+                          dark:focus-visible:outline-green-400
                         `
                         : `
                           text-sm text-white dark:text-neutral-300
                           dark:hover:text-white
                           bg-gray-500 hover:bg-gray-800
                           dark:bg-neutral-700 dark:hover:bg-neutral-500
+                          focus-visible:outline-white
                         `
                     }
                   `}
@@ -167,7 +176,6 @@ export const CodeTab: FC = () => {
             h-116.5 overflow-auto
             rounded-b-md
             text-sm
-            focus-within:-outline-offset-2 focus-within:[outline-style:auto]
             [&_.cm-editor.cm-focused]:outline-none!
             dark:[&_.cm-editor]:bg-neutral-950!
             [&_.cm-content]:py-3!
