@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, it, expect, afterEach, jest } from '@jest/globals';
+import { EditorView } from '@uiw/react-codemirror';
 import { CONFIG_STORAGE_KEY } from '@/constants';
 import { FormProvider } from '@/context/FormContext';
 import { ConfigTab } from '@/components/ConfigTab/ConfigTab';
@@ -94,7 +95,9 @@ describe('ConfigTab saved configuration', () => {
 
   const typeConfig = async (editor: HTMLElement, text: string) => {
     fireEvent.input(editor, { target: { textContent: text } });
-    await waitFor(() => expect(editor.textContent).toBe(text));
+    await waitFor(() =>
+      expect(EditorView.findFromDOM(editor)?.state.doc.toString()).toBe(text)
+    );
   };
 
   const querySaveButton = () =>
