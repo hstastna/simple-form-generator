@@ -33,6 +33,7 @@ export const ConfigTab: FC = () => {
       <div className="relative">
         <CodeMirror
           value={jsonConfig}
+          height="100%"
           // an aria-label prop would land on the wrapper div, which is never focused
           extensions={[
             json(),

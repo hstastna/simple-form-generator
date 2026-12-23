@@ -152,6 +152,7 @@ export const CodeTab: FC = () => {
           role="tabpanel"
           aria-labelledby={`tab-code-${activeVariant.id}`}
           value={code}
+          height="100%"
           readOnly
           extensions={[
             isHtml ? html() : javascript({ jsx: true, typescript: true }),
@@ -163,7 +164,7 @@ export const CodeTab: FC = () => {
             }),
           ]}
           className="
-            max-h-128 overflow-auto
+            h-116.5 overflow-auto
             rounded-b-md
             text-sm
             focus-within:-outline-offset-2 focus-within:[outline-style:auto]
