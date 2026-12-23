@@ -61,7 +61,7 @@ describe('SelectField', () => {
 
     expect(
       screen.getByRole<HTMLSelectElement>('combobox', {
-        name: 'Plan (required)',
+        name: 'Plan(required)',
       }).required
     ).toBe(true);
   });
